@@ -1,0 +1,30 @@
+name: Build C Calculator
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: make
+
+      - name: Test
+        run: |
+          echo "2 + 3 = $(./c-calc 2 + 3)"
+          echo "10 / 4 = $(./c-calc 10 / 4)"
+          echo "2 * 7 = $(./c-calc 2 '*' 7)"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: c-calc-linux-x64
+          path: c-calc

@@ -1,0 +1,13 @@
+CC ?= gcc
+CFLAGS ?= -O2 -Wall -Wextra -std=c11
+TARGET = c-calc
+
+all: $(TARGET)
+
+$(TARGET): main.c
+	$(CC) $(CFLAGS) -o $(TARGET) main.c
+
+clean:
+	rm -f $(TARGET)
+
+.PHONY: all clean
